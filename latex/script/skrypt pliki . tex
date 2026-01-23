@@ -1,0 +1,9 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+
+\title{Projekt Zaliczeniowy}
+\author{Emilia Walasek}
+\date{Styczeń 2026}
+\begin{document}
+\maketitle
+\end{document}
