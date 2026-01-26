@@ -1,1 +1,67 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
 
+\title{Instrukcja instalacji i konfiguracji maszyny wirtualnej Ubuntu w programie VirtualBox}
+
+\author{Emilia Walasek}
+
+\date{Styczeń 2026}
+
+\begin{document}
+
+\maketitle
+
+\newpage
+
+\maketitle
+
+\tableofcontents
+
+\newpage
+
+\section{Wstęp}
+Instrukcja opisuje proces instalacji oraz konfiguracji maszyny wirtualnej z systemem Ubuntu przy użyciu oprogramowania, np. VirtualBox.
+
+\section{Przygotowanie do pracy}
+Przed przystąpieniem do instalacji należy upewnić się, że posiadasz:
+\begin{itemize}
+    \item Zainstalowany program \textbf{VirtualBox}.
+    \item Obraz ISO systemu \textbf{Ubuntu Desktop} (pobrany z oficjalnej strony ubuntu.com).
+\end{itemize}
+
+\section{Tworzenie nowej maszyny wirtualnej}
+1. Uruchom VirtualBox i kliknij przycisk \textbf{Nowy} (New).
+2. Wprowadź nazwę maszyny (np. "Ubuntu\Linux"), wybierz folder zapisu oraz wskaż pobrany obraz ISO.
+3. Przydziel odpowiednią ilość pamięci RAM (zalecane minimum 2048 MB lub więcej, w zależności od zasobów komputera).
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\textwidth]{}
+\begin{figure}
+        \centering
+        \includegraphics[width=0.5\linewidth]{Zrzut ekranu 2026-01-26 160539.png}
+        \caption{Start maszyny wirtualnej}
+        \label{fig:placeholder}
+    \end{figure}
+        \caption{Konfiguracja podstawowych parametrów maszyny.}
+\end{figure}
+
+\section{Konfiguracja dysku twardego}
+\usepackage{Wybierz opcję "Stwórz wirtualny dysk twardy". Zalecana wielkość to minimum 25 GB. Wybierz typ pliku VDI (VirtualBox Disk Image) oraz dynamiczne przydzielanie miejsca.}
+
+\section{Instalacja systemu Ubuntu}
+1. Uruchom maszynę przyciskiem \textbf{Start}.
+2. Po załadowaniu instalatora wybierz język polski i kliknij \textbf{Zainstaluj Ubuntu}.
+3. Postępuj zgodnie z instrukcjami na ekranie (układ klawiatury, dane użytkownika).
+4. Po zakończeniu procesu system poprosi o ponowne uruchomienie maszyny.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\textwidth]{screenshots/step2.png}
+    \caption{Ekran powitalny instalatora Ubuntu.}
+\end{figure}
+
+\section{Konfiguracja poinstalacyjna}
+Po zalogowaniu warto zainstalować tzw. Guest Additions, aby uzyskać lepszą wydajność graficzną oraz możliwośś współdzielenia schowka między systemem gospodarza a gościem. Guest Additions, aby uzyskać lepszą wydajność graficzną oraz możliwość współdzielenia schowka między systemem gospodarza a gościem. 
+
+\end{document}
