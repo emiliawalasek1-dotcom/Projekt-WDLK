@@ -1,12 +1,12 @@
 # LaTeX - pliki pomocnicze [cite: 46]
-*.aux
-*.log
-*.out
-*.toc
-*.synctex.gz
-*.fls
-*.fdb_latexmk
-*.pdf
+.aux
+.log
+.out
+.toc
+.synctex.gz
+.fls
+.fdb_latexmk
+.pdf
 # (Opcjonalnie usuń *.pdf powyżej, jeśli chcesz przechowywać gotowe raporty, 
 # ale instrukcja wymaga obecności konkretnych plików PDF w katalogach)
 
