@@ -1,6 +1,6 @@
-*.aux
-*.log
-*.toc
-*.pdf
-*.out
-*.synctex.gz
+.aux
+.log
+.toc
+.pdf
+.out
+.synctex.gz
