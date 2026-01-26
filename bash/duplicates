@@ -1,0 +1,61 @@
+#!/bin/bash
+
+# Folder do przeszukania (zgodnie ze strukturą projektu)
+SEARCH_DIR=${1:-"files"}
+
+if [ ! -d "$SEARCH_DIR" ]; then
+    echo "Błąd: Katalog '$SEARCH_DIR' nie istnieje." [cite: 74]
+    exit 1
+fi
+
+# Tablica asocjacyjna: klucz = suma kontrolna, wartość = lista ścieżek plików
+declare -A files_map [cite: 85]
+
+echo "Analizowanie plików w $SEARCH_DIR..."
+
+# 1. Zbieranie sum kontrolnych i grupowanie plików
+while IFS= read -r -d '' file; do
+    # Obliczanie sumy MD5
+    sum=$(md5sum "$file" | awk '{ print $1 }')
+    
+    # Dodawanie ścieżki do listy w tablicy (oddzielone nową linią)
+    if [[ -z "${files_map[$sum]}" ]]; then
+        files_map[$sum]="$file"
+    else
+        files_map[$sum]="${files_map[$sum]}"$'\n'"$file" [cite: 85]
+    fi
+done < <(find "$SEARCH_DIR" -type f -print0)
+
+# 2. Raportowanie i interaktywne usuwanie
+echo "--- Raport duplikatów ---" [cite: 83]
+
+for sum in "${!files_map[@]}"; do
+    # Rozbijamy napis na tablicę ścieżek
+    IFS=$'\n' read -rd '' -a group <<< "${files_map[$sum]}"
+    
+    # Jeśli w grupie jest więcej niż jeden plik, mamy duplikaty
+    if [ "${#group[@]}" -gt 1 ]; then
+        echo "Znaleziono grupę duplikatów (MD5: $sum):" [cite: 84]
+        
+        # Pierwszy plik traktujemy jako oryginał
+        original="${group[0]}"
+        echo "  [ORYGINAŁ] $original"
+        
+        # Reszta to duplikaty do ewentualnego usunięcia
+        for ((i=1; i<${#group[@]}; i++)); do
+            duplicate="${group[$i]}"
+            echo "  [DUPLIKAT] $duplicate"
+            
+            # Interaktywne zapytanie o usunięcie
+            read -p "Czy usunąć plik $duplicate? [t/N] " odpowiedz [cite: 79]
+            
+            if [[ "$odpowiedz" =~ ^[tT]$ ]]; then [cite: 77, 80]
+                rm "$duplicate" [cite: 77]
+                echo "    Usunięto."
+            else
+                echo "    Pominięto." [cite: 77]
+            fi
+        done
+        echo "-----------------------"
+    fi
+done
