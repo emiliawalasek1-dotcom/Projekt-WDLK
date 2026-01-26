@@ -18,4 +18,4 @@ Thumbs.db
 venv/
 env/
 .venv/
-*.tmp
+.tmp
