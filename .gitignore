@@ -1,0 +1,21 @@
+# LaTeX - pliki pomocnicze [cite: 46]
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.pdf
+# (Opcjonalnie usuń *.pdf powyżej, jeśli chcesz przechowywać gotowe raporty, 
+# ale instrukcja wymaga obecności konkretnych plików PDF w katalogach)
+
+# Systemowe [cite: 47]
+.DS_Store
+Thumbs.db
+
+# Środowiska wirtualne i tymczasowe [cite: 48]
+venv/
+env/
+.venv/
+*.tmp
